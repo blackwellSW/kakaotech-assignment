@@ -1,0 +1,151 @@
+/* 기본 리셋 및 폰트 설정 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 60px 16px;
+}
+
+/* 중앙 컨테이너 */
+.container {
+  width: 100%;
+  max-width: 540px;
+}
+
+/* 앱 타이틀 */
+.app-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #672be0;
+  margin-bottom: 24px;
+}
+
+/* 입력 영역 */
+.input-section {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.todo-input:focus {
+  border-color: #672be0;
+}
+
+/* 버튼 공통 스타일 */
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+/* 추가 버튼 */
+.btn-primary {
+  background-color: #672be0;
+  color: #fff;
+  padding: 12px 20px;
+}
+
+/* 완료 버튼 */
+.btn-complete {
+  background-color: #ede8fb;
+  color: #672be0;
+}
+
+/* 수정 버튼 */
+.btn-edit {
+  background-color: #f0f0f0;
+  color: #444;
+}
+
+/* 저장 버튼 (수정 모드일 때) */
+.btn-save {
+  background-color: #672be0;
+  color: #fff;
+}
+
+/* 삭제 버튼 */
+.btn-delete {
+  background-color: #fdecea;
+  color: #d32f2f;
+}
+
+/* 에러 메시지 */
+.error-message {
+  font-size: 0.85rem;
+  color: #d32f2f;
+  margin-bottom: 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Todo 목록 */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Todo 항목 */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+/* Todo 텍스트 */
+.todo-text {
+  flex: 1;
+  font-size: 1rem;
+  word-break: break-all;
+}
+
+/* 완료 상태 — 취소선 */
+.todo-text.completed {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+/* 수정 모드 입력 필드 */
+.todo-edit-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 2px solid #672be0;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+}
