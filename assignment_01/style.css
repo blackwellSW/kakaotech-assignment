@@ -149,3 +149,30 @@ body {
   font-size: 1rem;
   outline: none;
 }
+
+/* 필터 탭 컨테이너 */
+.filter-tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+/* 개별 탭 버튼 */
+.filter-tab {
+  padding: 8px 18px;
+  border: 2px solid #ddd;
+  border-radius: 20px;      /* 알약 모양 */
+  background-color: #fff;
+  color: #888;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+/* 선택된 탭 — 메인 컬러로 강조 */
+.filter-tab.active {
+  border-color: #672be0;
+  background-color: #672be0;
+  color: #fff;
+}

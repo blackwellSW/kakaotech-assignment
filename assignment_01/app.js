@@ -1,6 +1,7 @@
 // ─── 상태 ───────────────────────────────────────────────
 // 각 todo 객체: { id, text, isCompleted }
 let todoList = [];
+let currentFilter = 'all'; // 'all' | 'active' | 'completed'
 
 // ─── DOM 참조 ────────────────────────────────────────────
 const todoInput     = document.getElementById('todo-input');
@@ -103,13 +104,18 @@ function saveEdit(id, newText) {
 
 // ─── 목록 렌더링 ──────────────────────────────────────────
 function renderTodoList() {
-  // 기존 목록 초기화
   todoListEl.innerHTML = '';
 
-  todoList.forEach((todo) => {
+  const filteredList = todoList.filter((todo) => {
+    if (currentFilter === 'active') return !todo.isCompleted;
+    if (currentFilter === 'completed') return todo.isCompleted;
+    return true; // 'all'이면 전부 표시
+  });
+
+  filteredList.forEach((todo) => {
     const li = document.createElement('li');
     li.className = 'todo-item';
-    li.dataset.id = todo.id; // 요소에 id를 저장해 나중에 참조
+    li.dataset.id = todo.id;
 
     // 텍스트 span
     const textSpan = document.createElement('span');
@@ -151,4 +157,18 @@ todoInput.addEventListener('keydown', (e) => {
 // 입력 시작하면 에러 메시지 숨김
 todoInput.addEventListener('input', () => {
   if (todoInput.value.trim()) hideError();
+});
+
+// 필터 탭 클릭
+document.querySelectorAll('.filter-tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    // 클릭한 탭의 data-filter 값으로 현재 필터 변경
+    currentFilter = tab.dataset.filter;
+
+    // 모든 탭에서 active 제거 후 클릭한 탭에만 추가
+    document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    renderTodoList();
+  });
 });

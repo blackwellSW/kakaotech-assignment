@@ -9,6 +9,8 @@
 <body>
   <div class="container">
     <h1 class="app-title">Todo</h1>
+
+    <!-- 입력 영역 -->
     <div class="input-section">
       <input
         type="text"
@@ -18,7 +20,18 @@
       />
       <button id="add-button" class="btn btn-primary">추가</button>
     </div>
+
+    <!-- 빈 입력 안내 메시지 (기본 숨김) -->
     <p id="error-message" class="error-message hidden">할 일을 입력해주세요.</p>
+    
+    <!-- 필터 탭 -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">전체</button>
+      <button class="filter-tab" data-filter="active">진행 중</button>
+      <button class="filter-tab" data-filter="completed">완료</button>
+    </div>
+    
+    <!-- Todo 목록 -->
     <ul id="todo-list" class="todo-list"></ul>
   </div>
 
