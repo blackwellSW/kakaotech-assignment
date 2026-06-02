@@ -22,6 +22,21 @@ const selectedDateEl   = document.getElementById('selected-date');
 const prevDateButton   = document.getElementById('prev-date-button');
 const nextDateButton   = document.getElementById('next-date-button');
 
+
+const STORAGE_KEY = 'todo-list'; // 로컬스토리지에서 사용할 키 이름
+
+// todoList 배열 전체를 JSON 문자열로 변환해 로컬스토리지에 저장
+function saveToLocalStorage() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(todoList));
+}
+
+// 로컬스토리지에서 JSON 문자열을 읽어 배열로 복원
+function loadFromLocalStorage() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  // 저장된 값이 없으면 빈 배열, 있으면 파싱해서 반환
+  return saved ? JSON.parse(saved) : [];
+}
+
 // 고유 ID 생성
 function generateId() {
   return Date.now().toString();
@@ -62,6 +77,7 @@ function addTodo() {
   };
 
   todoList.push(newTodo);
+  saveToLocalStorage();
   todoInput.value = '';
   renderTodoList();
 }
@@ -70,6 +86,7 @@ function addTodo() {
 function deleteTodo(id) {
   // 해당 id를 제외한 나머지만 남김
   todoList = todoList.filter((todo) => todo.id !== id);
+  saveToLocalStorage();
   renderTodoList();
 }
 
@@ -78,6 +95,7 @@ function toggleComplete(id) {
   todoList = todoList.map((todo) =>
     todo.id === id ? { ...todo, isCompleted: !todo.isCompleted } : todo
   );
+  saveToLocalStorage();
   renderTodoList();
 }
 
@@ -118,6 +136,7 @@ function saveEdit(id, newText) {
   todoList = todoList.map((todo) =>
     todo.id === id ? { ...todo, text: trimmed } : todo
   );
+  saveToLocalStorage();
   renderTodoList();
 }
 
@@ -211,6 +230,7 @@ nextDateButton.addEventListener('click', () => {
   renderTodoList();
 });
 
-// 초기 렌더링
+// 페이지 로드 시 로컬스토리지에서 데이터 복원 후 초기 렌더링
+todoList = loadFromLocalStorage();
 renderSelectedDate();
 renderTodoList();
