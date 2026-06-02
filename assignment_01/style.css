@@ -176,3 +176,32 @@ body {
   background-color: #672be0;
   color: #fff;
 }
+
+/* 날짜 네비게이션 */
+.date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.selected-date {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.date-nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #672be0;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 6px;
+  transition: background-color 0.15s;
+}
+
+.date-nav-btn:hover {
+  background-color: #ede8fb;
+}

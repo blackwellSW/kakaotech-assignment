@@ -1,20 +1,33 @@
-// ─── 상태 ───────────────────────────────────────────────
+// 상태 
 // 각 todo 객체: { id, text, isCompleted }
 let todoList = [];
 let currentFilter = 'all'; // 'all' | 'active' | 'completed'
 
-// ─── DOM 참조 ────────────────────────────────────────────
+// 오늘 날짜를 'YYYY-MM-DD' 형식으로 반환
+function formatDate(date) {
+  const year  = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // 월은 0부터 시작하므로 +1
+  const day   = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+let selectedDate = formatDate(new Date()); // 초기값은 오늘
+
+// DOM 참조 
 const todoInput     = document.getElementById('todo-input');
 const addButton     = document.getElementById('add-button');
 const todoListEl    = document.getElementById('todo-list');
 const errorMessage  = document.getElementById('error-message');
+const selectedDateEl   = document.getElementById('selected-date');
+const prevDateButton   = document.getElementById('prev-date-button');
+const nextDateButton   = document.getElementById('next-date-button');
 
-// ─── 고유 ID 생성 ─────────────────────────────────────────
+// 고유 ID 생성
 function generateId() {
   return Date.now().toString();
 }
 
-// ─── 에러 메시지 표시/숨김 ────────────────────────────────
+// 에러 메시지 표시/숨김
 function showError() {
   errorMessage.classList.remove('hidden');
 }
@@ -23,7 +36,13 @@ function hideError() {
   errorMessage.classList.add('hidden');
 }
 
-// ─── Todo 추가 ────────────────────────────────────────────
+// 선택된 날짜를 화면에 표시
+function renderSelectedDate() {
+  const [year, month, day] = selectedDate.split('-');
+  selectedDateEl.textContent = `${year}년 ${month}월 ${day}일`;
+}
+
+//  Todo 추가
 function addTodo() {
   const text = todoInput.value.trim();
 
@@ -39,6 +58,7 @@ function addTodo() {
     id: generateId(),
     text: text,
     isCompleted: false,
+    date: selectedDate,
   };
 
   todoList.push(newTodo);
@@ -46,14 +66,14 @@ function addTodo() {
   renderTodoList();
 }
 
-// ─── Todo 삭제 ────────────────────────────────────────────
+// Todo 삭제
 function deleteTodo(id) {
   // 해당 id를 제외한 나머지만 남김
   todoList = todoList.filter((todo) => todo.id !== id);
   renderTodoList();
 }
 
-// ─── Todo 완료 토글 ───────────────────────────────────────
+// Todo 완료 토글
 function toggleComplete(id) {
   todoList = todoList.map((todo) =>
     todo.id === id ? { ...todo, isCompleted: !todo.isCompleted } : todo
@@ -61,8 +81,7 @@ function toggleComplete(id) {
   renderTodoList();
 }
 
-// ─── Todo 수정 모드 진입 ──────────────────────────────────
-// 텍스트 영역을 input 필드로 교체하고 저장 버튼을 노출
+// Todo 수정 모드 
 function enterEditMode(id) {
   const todo = todoList.find((t) => t.id === id);
   if (!todo) return;
@@ -83,7 +102,7 @@ function enterEditMode(id) {
   editBtn.className = 'btn btn-save';
   editBtn.onclick = () => saveEdit(id, editInput.value);
 
-  // 엔터키로도 저장 가능
+  // 엔터키 저장
   editInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') saveEdit(id, editInput.value);
   });
@@ -91,7 +110,7 @@ function enterEditMode(id) {
   editInput.focus();
 }
 
-// ─── Todo 수정 저장 ───────────────────────────────────────
+// Todo 수정 저장
 function saveEdit(id, newText) {
   const trimmed = newText.trim();
   if (!trimmed) return; // 빈 값이면 저장하지 않음
@@ -102,11 +121,12 @@ function saveEdit(id, newText) {
   renderTodoList();
 }
 
-// ─── 목록 렌더링 ──────────────────────────────────────────
+// 목록 렌더링
 function renderTodoList() {
   todoListEl.innerHTML = '';
 
   const filteredList = todoList.filter((todo) => {
+    if (todo.date !== selectedDate) return false;
     if (currentFilter === 'active') return !todo.isCompleted;
     if (currentFilter === 'completed') return todo.isCompleted;
     return true; // 'all'이면 전부 표시
@@ -145,7 +165,7 @@ function renderTodoList() {
   });
 }
 
-// ─── 이벤트 등록 ──────────────────────────────────────────
+// 이벤트 등록
 // 추가 버튼 클릭
 addButton.addEventListener('click', addTodo);
 
@@ -172,3 +192,25 @@ document.querySelectorAll('.filter-tab').forEach((tab) => {
     renderTodoList();
   });
 });
+
+// 이전 날짜로 이동
+prevDateButton.addEventListener('click', () => {
+  const date = new Date(selectedDate);
+  date.setDate(date.getDate() - 1); // 하루 감소
+  selectedDate = formatDate(date);
+  renderSelectedDate();
+  renderTodoList();
+});
+
+// 다음 날짜로 이동
+nextDateButton.addEventListener('click', () => {
+  const date = new Date(selectedDate);
+  date.setDate(date.getDate() + 1); // 하루 증가
+  selectedDate = formatDate(date);
+  renderSelectedDate();
+  renderTodoList();
+});
+
+// 초기 렌더링
+renderSelectedDate();
+renderTodoList();
