@@ -275,3 +275,11 @@ body {
   font-size: 0.95rem;
   margin-top: 32px;
 }
+
+.week-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8px;
+  text-align: center;
+}

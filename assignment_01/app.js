@@ -15,12 +15,12 @@ let selectedDate = formatDate(new Date()); // 초기값은 오늘
 
 // 날짜(Date 또는 'YYYY-MM-DD' 문자열)가 속한 주의 월요일을 반환
 function getWeekStart(dateOrString) {
-  // 문자열이면 로컬 시간 기준으로 파싱 (T00:00:00 없으면 UTC로 해석됨)
+  // 문자열이면 로컬 시간 기준으로 파싱
   const d = typeof dateOrString === 'string'
     ? new Date(dateOrString + 'T00:00:00')
     : new Date(dateOrString);
-  const day = d.getDay(); // 0=일, 1=월, ..., 6=토
-  const diff = day === 0 ? -6 : 1 - day; // 월요일까지의 차이
+  const day = d.getDay(); 
+  const diff = day === 0 ? -6 : 1 - day; 
   d.setDate(d.getDate() + diff);
   return formatDate(d);
 }
@@ -35,6 +35,7 @@ const errorMessage  = document.getElementById('error-message');
 const weekDaysEl      = document.getElementById('week-days');
 const prevWeekButton  = document.getElementById('prev-week-button');
 const nextWeekButton  = document.getElementById('next-week-button');
+const weekLabelEl = document.getElementById('week-label');
 
 const STORAGE_KEY = 'todo-list'; // 로컬스토리지에서 사용할 키 이름
 
@@ -149,6 +150,9 @@ function saveEdit(id, newText) {
 
 function renderWeekView() {
   weekDaysEl.innerHTML = '';
+  // currentWeekStart(월요일)를 기준으로 년/월 표시
+  const [year, month] = currentWeekStart.split('-');
+  weekLabelEl.textContent = `${year}년 ${month}월`;
   const today = formatDate(new Date());
   const DAY_LABELS = ['월', '화', '수', '목', '금', '토', '일'];
 
@@ -192,15 +196,15 @@ function renderTodoList() {
     if (currentFilter === 'active') return !todo.isCompleted;
     if (currentFilter === 'completed') return todo.isCompleted;
     return true; // 'all'이면 전부 표시
+  });
 
-    if (filteredList.length === 0) {
+  if (filteredList.length === 0) {
       const empty = document.createElement('p');
       empty.className = 'empty-message';
       empty.textContent = '할 일이 없어요.';
       todoListEl.appendChild(empty);
       return;
     }
-  });
 
   filteredList.forEach((todo) => {
     const li = document.createElement('li');
