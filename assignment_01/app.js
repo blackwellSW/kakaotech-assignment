@@ -133,13 +133,29 @@ function enterEditMode(id) {
     if (e.key === 'Enter') saveEdit(id, editInput.value);
   });
 
+  // 다시 입력하면 인라인 에러 제거
+  editInput.addEventListener('input', () => {
+    const errorEl = todoItemEl.querySelector('.edit-error-message');
+    if (errorEl) errorEl.remove();
+  });
+
   editInput.focus();
 }
 
 // Todo 수정 저장
 function saveEdit(id, newText) {
   const trimmed = newText.trim();
-  if (!trimmed) return; // 빈 값이면 저장하지 않음
+  const todoItemEl = document.querySelector(`[data-id="${id}"]`);
+
+  if (!trimmed) {
+    if (!todoItemEl.querySelector('.edit-error-message')) {
+      const errorEl = document.createElement('p');
+      errorEl.className = 'edit-error-message';
+      errorEl.textContent = '할 일을 입력해주세요.';
+      todoItemEl.appendChild(errorEl);
+    }
+    return;
+  }
 
   todoList = todoList.map((todo) =>
     todo.id === id ? { ...todo, text: trimmed } : todo

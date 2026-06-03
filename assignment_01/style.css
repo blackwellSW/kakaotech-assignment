@@ -125,6 +125,7 @@ body {
   border: 1px solid #e8e8e8;
   border-radius: 10px;
   padding: 14px 16px;
+  flex-wrap: wrap;
 }
 
 /* Todo 텍스트 */
@@ -245,7 +246,9 @@ body {
   font-size: 0.7rem;
   font-weight: 700;
   color: #672be0;
-  min-height: 14px;
+  height: 14px;
+  line-height: 14px;
+  overflow: hidden;
 }
 
 /* 선택된 날짜 */
@@ -282,4 +285,12 @@ body {
   color: #333;
   margin-bottom: 8px;
   text-align: center;
+}
+
+/* 수정 모드 인라인 에러 메시지 */
+.edit-error-message {
+  width: 100%;
+  font-size: 0.8rem;
+  color: #d32f2f;
+  padding-top: 2px;
 }
