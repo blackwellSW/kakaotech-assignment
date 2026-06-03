@@ -13,15 +13,28 @@ function formatDate(date) {
 
 let selectedDate = formatDate(new Date()); // 초기값은 오늘
 
+// 날짜(Date 또는 'YYYY-MM-DD' 문자열)가 속한 주의 월요일을 반환
+function getWeekStart(dateOrString) {
+  // 문자열이면 로컬 시간 기준으로 파싱 (T00:00:00 없으면 UTC로 해석됨)
+  const d = typeof dateOrString === 'string'
+    ? new Date(dateOrString + 'T00:00:00')
+    : new Date(dateOrString);
+  const day = d.getDay(); // 0=일, 1=월, ..., 6=토
+  const diff = day === 0 ? -6 : 1 - day; // 월요일까지의 차이
+  d.setDate(d.getDate() + diff);
+  return formatDate(d);
+}
+
+let currentWeekStart = getWeekStart(new Date()); // 이번 주 월요일
+
 // DOM 참조 
 const todoInput     = document.getElementById('todo-input');
 const addButton     = document.getElementById('add-button');
 const todoListEl    = document.getElementById('todo-list');
 const errorMessage  = document.getElementById('error-message');
-const selectedDateEl   = document.getElementById('selected-date');
-const prevDateButton   = document.getElementById('prev-date-button');
-const nextDateButton   = document.getElementById('next-date-button');
-
+const weekDaysEl      = document.getElementById('week-days');
+const prevWeekButton  = document.getElementById('prev-week-button');
+const nextWeekButton  = document.getElementById('next-week-button');
 
 const STORAGE_KEY = 'todo-list'; // 로컬스토리지에서 사용할 키 이름
 
@@ -49,12 +62,6 @@ function showError() {
 
 function hideError() {
   errorMessage.classList.add('hidden');
-}
-
-// 선택된 날짜를 화면에 표시
-function renderSelectedDate() {
-  const [year, month, day] = selectedDate.split('-');
-  selectedDateEl.textContent = `${year}년 ${month}월 ${day}일`;
 }
 
 //  Todo 추가
@@ -140,8 +147,44 @@ function saveEdit(id, newText) {
   renderTodoList();
 }
 
+function renderWeekView() {
+  weekDaysEl.innerHTML = '';
+  const today = formatDate(new Date());
+  const DAY_LABELS = ['월', '화', '수', '목', '금', '토', '일'];
+
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(currentWeekStart + 'T00:00:00');
+    d.setDate(d.getDate() + i);
+    const dateStr = formatDate(d);
+
+    // 해당 날짜의 Todo 개수 계산
+    const count = todoList.filter((t) => t.date === dateStr).length;
+
+    const cell = document.createElement('div');
+    cell.className = 'day-cell';
+    if (dateStr === today)         cell.classList.add('today');
+    if (dateStr === selectedDate)  cell.classList.add('selected');
+
+    cell.innerHTML = `
+      <span class="day-label">${DAY_LABELS[i]}</span>
+      <span class="day-number">${d.getDate()}</span>
+      <span class="day-count">${count > 0 ? count : ''}</span>
+    `;
+
+    // 날짜 셀 클릭 → 선택 날짜 변경
+    cell.addEventListener('click', () => {
+      selectedDate = dateStr;
+      renderWeekView();
+      renderTodoList();
+    });
+
+    weekDaysEl.appendChild(cell);
+  }
+}
+
 // 목록 렌더링
 function renderTodoList() {
+  renderWeekView();
   todoListEl.innerHTML = '';
 
   const filteredList = todoList.filter((todo) => {
@@ -212,25 +255,23 @@ document.querySelectorAll('.filter-tab').forEach((tab) => {
   });
 });
 
-// 이전 날짜로 이동
-prevDateButton.addEventListener('click', () => {
-  const date = new Date(selectedDate);
-  date.setDate(date.getDate() - 1); // 하루 감소
-  selectedDate = formatDate(date);
-  renderSelectedDate();
-  renderTodoList();
+// 이전 주로 이동
+prevWeekButton.addEventListener('click', () => {
+  const d = new Date(currentWeekStart + 'T00:00:00');
+  d.setDate(d.getDate() - 7);
+  currentWeekStart = formatDate(d);
+  renderWeekView();
 });
 
-// 다음 날짜로 이동
-nextDateButton.addEventListener('click', () => {
-  const date = new Date(selectedDate);
-  date.setDate(date.getDate() + 1); // 하루 증가
-  selectedDate = formatDate(date);
-  renderSelectedDate();
-  renderTodoList();
+// 다음 주로 이동
+nextWeekButton.addEventListener('click', () => {
+  const d = new Date(currentWeekStart + 'T00:00:00');
+  d.setDate(d.getDate() + 7);
+  currentWeekStart = formatDate(d);
+  renderWeekView();
 });
 
-// 페이지 로드 시 로컬스토리지에서 데이터 복원 후 초기 렌더링
+// 초기 렌더링
 todoList = loadFromLocalStorage();
-renderSelectedDate();
+renderWeekView();
 renderTodoList();

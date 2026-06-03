@@ -177,31 +177,94 @@ body {
   color: #fff;
 }
 
-/* 날짜 네비게이션 */
-.date-nav {
+/* 주간 네비게이션 */
+.week-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 4px;
   margin-bottom: 24px;
 }
 
-.selected-date {
+.week-nav-btn {
+  background: none;
+  border: none;
   font-size: 1.1rem;
+  color: #672be0;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: background-color 0.15s;
+}
+
+.week-nav-btn:hover {
+  background-color: #ede8fb;
+}
+
+/* 날짜 셀 균등하게 나열 */
+.week-days {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+/* 날짜 셀 */
+.day-cell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color 0.15s;
+}
+
+.day-cell:hover {
+  background-color: #f0ebfd;
+}
+
+/* 요일 텍스트 (월/화/수...) */
+.day-label {
+  font-size: 0.75rem;
+  color: #999;
+}
+
+/* 날짜 숫자 */
+.day-number {
+  font-size: 0.95rem;
   font-weight: 600;
   color: #333;
 }
 
-.date-nav-btn {
-  background: none;
-  border: none;
-  font-size: 1.2rem;
+/* Todo 개수 배지 */
+.day-count {
+  font-size: 0.7rem;
+  font-weight: 700;
   color: #672be0;
-  cursor: pointer;
-  padding: 4px 10px;
-  border-radius: 6px;
-  transition: background-color 0.15s;
+  min-height: 14px;
 }
 
-.date-nav-btn:hover {
-  background-color: #ede8fb;
+/* 선택된 날짜 */
+.day-cell.selected {
+  background-color: #672be0;
+  border-color: #672be0;
+}
+
+.day-cell.selected .day-label,
+.day-cell.selected .day-number,
+.day-cell.selected .day-count {
+  color: #fff;
+}
+
+/* 오늘 날짜 (선택 안 됐을 때) */
+.day-cell.today:not(.selected) {
+  border-color: #672be0;
+}
+
+.day-cell.today:not(.selected) .day-number {
+  color: #672be0;
 }
