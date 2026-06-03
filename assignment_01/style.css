@@ -268,3 +268,10 @@ body {
 .day-cell.today:not(.selected) .day-number {
   color: #672be0;
 }
+
+.empty-message {
+  text-align: center;
+  color: #bbb;
+  font-size: 0.95rem;
+  margin-top: 32px;
+}

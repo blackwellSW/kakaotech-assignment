@@ -156,7 +156,7 @@ function renderWeekView() {
     const d = new Date(currentWeekStart + 'T00:00:00');
     d.setDate(d.getDate() + i);
     const dateStr = formatDate(d);
-
+    
     // 해당 날짜의 Todo 개수 계산
     const count = todoList.filter((t) => t.date === dateStr).length;
 
@@ -186,12 +186,20 @@ function renderWeekView() {
 function renderTodoList() {
   renderWeekView();
   todoListEl.innerHTML = '';
-
+  
   const filteredList = todoList.filter((todo) => {
     if (todo.date !== selectedDate) return false;
     if (currentFilter === 'active') return !todo.isCompleted;
     if (currentFilter === 'completed') return todo.isCompleted;
     return true; // 'all'이면 전부 표시
+
+    if (filteredList.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'empty-message';
+      empty.textContent = '할 일이 없어요.';
+      todoListEl.appendChild(empty);
+      return;
+    }
   });
 
   filteredList.forEach((todo) => {
@@ -273,5 +281,4 @@ nextWeekButton.addEventListener('click', () => {
 
 // 초기 렌더링
 todoList = loadFromLocalStorage();
-renderWeekView();
 renderTodoList();
