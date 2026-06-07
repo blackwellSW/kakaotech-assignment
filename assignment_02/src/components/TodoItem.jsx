@@ -67,7 +67,7 @@ function TodoItem({ todo, onDelete, onToggle, onEdit }) {
       </button>
 
       {showEditError && (
-        <p className="w-full text-red-600 text-xs pt-0.5 pl-2">할 일을 입력해주세요.</p>
+        <p className="w-full text-red-600 text-xs pt-0.5 pl-1">할 일을 입력해주세요.</p>
       )}
     </li>
   )

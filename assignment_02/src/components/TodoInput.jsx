@@ -37,7 +37,7 @@ function TodoInput({ onAdd }) {
         </button>
       </div>
       {showError && (
-        <p className="text-red-600 text-sm mt-1">할 일을 입력해주세요.</p>
+        <p className="text-red-600 text-sm mt-1 pl-2">할 일을 입력해주세요.</p>
       )}
     </div>
   )
