@@ -1,7 +1,13 @@
 import TodoItem from './TodoItem'
 
-function TodoList({ todoList, onDelete, onToggle, onEdit }) {
-  if (todoList.length === 0) {
+function TodoList({ todoList, currentFilter, onDelete, onToggle, onEdit }) {
+  const filteredList = todoList.filter((todo) => {
+    if (currentFilter === 'active') return !todo.isCompleted
+    if (currentFilter === 'completed') return todo.isCompleted
+    return true
+  })
+
+  if (filteredList.length === 0) {
     return (
       <p className="text-center text-gray-300 text-base mt-8">
         할 일이 없어요.
@@ -11,7 +17,7 @@ function TodoList({ todoList, onDelete, onToggle, onEdit }) {
 
   return (
     <ul className="flex flex-col gap-2.5 mt-4">
-      {todoList.map(todo => (
+      {filteredList.map((todo) => (
         <TodoItem
           key={todo.id}
           todo={todo}

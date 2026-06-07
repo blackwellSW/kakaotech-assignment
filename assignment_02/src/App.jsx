@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
+import FilterTabs from './components/FilterTabs'
 
 function App() {
   const [todoList, setTodoList] = useState([])
+  const [currentFilter, setCurrentFilter] = useState('all') // 'all' | 'active' | 'completed'
 
   function generateId() {
     return Date.now().toString()
@@ -39,8 +41,10 @@ function App() {
       <div className="w-full max-w-[540px]">
         <h1 className="text-4xl font-bold text-[#672be0] mb-6">Daily Archive</h1>
         <TodoInput onAdd={addTodo} />
+        <FilterTabs currentFilter={currentFilter} onFilterChange={setCurrentFilter} />
         <TodoList
           todoList={todoList}
+          currentFilter={currentFilter}
           onDelete={deleteTodo}
           onToggle={toggleComplete}
           onEdit={saveEdit}
