@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
 import FilterTabs from './components/FilterTabs'
@@ -21,12 +21,18 @@ function getWeekStart(date) {
 
 
 function App() {
-  const [todoList, setTodoList] = useState([])
+  const [todoList, setTodoList] = useState(() => {
+    const saved = localStorage.getItem('todo-list')
+    return saved ? JSON.parse(saved) : []
+  })
   const [currentFilter, setCurrentFilter] = useState('all') // 'all' | 'active' | 'completed'
   const [selectedDate, setSelectedDate] = useState(formatDate(new Date()))
   const [currentWeekStart, setCurrentWeekStart] = useState(getWeekStart(new Date()))
 
-
+  useEffect(() => {
+    localStorage.setItem('todo-list', JSON.stringify(todoList))
+  }, [todoList])
+  
   function generateId() {
     return Date.now().toString()
   }
