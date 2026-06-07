@@ -1,7 +1,8 @@
 import TodoItem from './TodoItem'
 
-function TodoList({ todoList, currentFilter, onDelete, onToggle, onEdit }) {
+function TodoList({ todoList, currentFilter, selectedDate, onDelete, onToggle, onEdit }) {
   const filteredList = todoList.filter((todo) => {
+    if (todo.date !== selectedDate) return false
     if (currentFilter === 'active') return !todo.isCompleted
     if (currentFilter === 'completed') return todo.isCompleted
     return true
