@@ -1,4 +1,4 @@
-const DAY_LABELS = ['월', '화', '수', '목', '금', '토', '일']
+const DAY_LABELS = ['일', '월', '화', '수', '목', '금', '토']
 
 function formatDate(date) {
   const year = date.getFullYear()
@@ -7,7 +7,7 @@ function formatDate(date) {
   return `${year}-${month}-${day}`
 }
 
-function WeekNav({ currentWeekStart, selectedDate, todoList, onPrevWeek, onNextWeek, onSelectDate }) {
+function WeekNav({ currentWeekStart, selectedDate, todoList, onPrevWeek, onNextWeek, onSelectDate, onToday }) {
   const today = formatDate(new Date())
   const [year, month] = currentWeekStart.split('-')
 
@@ -21,9 +21,17 @@ function WeekNav({ currentWeekStart, selectedDate, todoList, onPrevWeek, onNextW
 
   return (
     <div className="mb-6">
-      <p className="text-base font-bold text-gray-700 mb-3 text-center">
-        {year}년 {month}월
-      </p>
+      <div className="flex items-center justify-between mb-3">
+        <p className="text-base font-bold text-gray-700">
+          {year}년 {month}월
+        </p>
+        <button
+          onClick={onToday}
+          className="px-3 py-1 text-sm font-semibold text-[#672be0] border border-[#672be0] rounded-lg hover:bg-[#ede8fb] cursor-pointer transition-colors"
+        >
+          Today
+        </button>
+      </div>
 
       <div className="flex items-center gap-1">
         <button
@@ -50,12 +58,21 @@ function WeekNav({ currentWeekStart, selectedDate, todoList, onPrevWeek, onNextW
                     : 'border-transparent hover:bg-[#f0ebfd]'
                   }`}
               >
-                <span className={`text-xs ${isSelected ? 'text-white' : 'text-gray-400'}`}>
+                <span className={`text-xs ${
+                  isSelected ? 'text-white' :
+                  i === 0 ? 'text-red-500' :
+                  i === 6 ? 'text-blue-500' :
+                  'text-gray-400'
+                }`}>
                   {DAY_LABELS[i]}
                 </span>
-                <span className={`text-sm font-semibold
-                  ${isSelected ? 'text-white' : isToday ? 'text-[#672be0]' : 'text-gray-700'}`}
-                >
+                <span className={`text-sm font-semibold ${
+                  isSelected ? 'text-white' :
+                  isToday ? 'text-[#672be0]' :
+                  i === 0 ? 'text-red-500' :
+                  i === 6 ? 'text-blue-500' :
+                  'text-gray-700'
+                }`}>
                   {dayNumber}
                 </span>
                 <span className={`text-xs font-bold h-[14px] ${isSelected ? 'text-white' : 'text-[#672be0]'}`}>

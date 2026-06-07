@@ -14,8 +14,7 @@ function formatDate(date) {
 function getWeekStart(date) {
   const d = new Date(date)
   const day = d.getDay()
-  const diff = day === 0 ? -6 : 1 - day
-  d.setDate(d.getDate() + diff)
+  d.setDate(d.getDate() - day) 
   return formatDate(d)
 }
 
@@ -32,7 +31,7 @@ function App() {
   useEffect(() => {
     localStorage.setItem('todo-list', JSON.stringify(todoList))
   }, [todoList])
-  
+
   function generateId() {
     return Date.now().toString()
   }
@@ -74,6 +73,12 @@ function App() {
     setCurrentWeekStart(formatDate(d))
   }
 
+  function handleToday() {
+    const today = formatDate(new Date())
+    setSelectedDate(today)
+    setCurrentWeekStart(getWeekStart(new Date()))
+  }
+
   return (
     <div className="min-h-screen bg-gray-100 flex justify-center pt-16 px-4">
       <div className="w-full max-w-[540px]">
@@ -85,6 +90,7 @@ function App() {
           onPrevWeek={handlePrevWeek}
           onNextWeek={handleNextWeek}
           onSelectDate={setSelectedDate}
+          onToday={handleToday}
         />
         <TodoInput onAdd={addTodo} />
         <FilterTabs currentFilter={currentFilter} onFilterChange={setCurrentFilter} />
