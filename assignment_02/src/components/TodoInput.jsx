@@ -31,7 +31,7 @@ function TodoInput({ onAdd }) {
         />
         <button
           onClick={handleAdd}
-          className="px-5 py-3 bg-[#672be0] text-white font-semibold rounded-lg text-sm hover:opacity-85 transition-opacity"
+          className="px-5 py-3 bg-[#672be0] text-white font-semibold rounded-lg text-sm hover:opacity-85 transition-opacity cursor-pointer"
         >
           추가
         </button>

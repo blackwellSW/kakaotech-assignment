@@ -38,7 +38,7 @@ function TodoItem({ todo, onDelete, onToggle, onEdit }) {
 
       <button
         onClick={() => onToggle(todo.id)}
-        className="px-4 py-2 bg-[#ede8fb] text-[#672be0] font-semibold text-sm rounded-lg hover:opacity-85"
+        className="px-4 py-2 bg-[#ede8fb] text-[#672be0] font-semibold text-sm rounded-lg hover:opacity-85 cursor-pointer"
       >
         {todo.isCompleted ? '취소' : '완료'}
       </button>
@@ -46,14 +46,14 @@ function TodoItem({ todo, onDelete, onToggle, onEdit }) {
       {isEditing ? (
         <button
           onClick={handleSave}
-          className="px-4 py-2 bg-[#672be0] text-white font-semibold text-sm rounded-lg hover:opacity-85"
+          className="px-4 py-2 bg-[#672be0] text-white font-semibold text-sm rounded-lg hover:opacity-85 cursor-pointer"
         >
           저장
         </button>
       ) : (
         <button
           onClick={() => setIsEditing(true)}
-          className="px-4 py-2 bg-gray-100 text-gray-600 font-semibold text-sm rounded-lg hover:opacity-85"
+          className="px-4 py-2 bg-gray-100 text-gray-600 font-semibold text-sm rounded-lg hover:opacity-85 cursor-pointer"
         >
           수정
         </button>
@@ -61,13 +61,13 @@ function TodoItem({ todo, onDelete, onToggle, onEdit }) {
 
       <button
         onClick={() => onDelete(todo.id)}
-        className="px-4 py-2 bg-red-50 text-red-600 font-semibold text-sm rounded-lg hover:opacity-85"
+        className="px-4 py-2 bg-red-50 text-red-600 font-semibold text-sm rounded-lg hover:opacity-85 cursor-pointer"
       >
         삭제
       </button>
 
       {showEditError && (
-        <p className="w-full text-red-600 text-xs pt-0.5">할 일을 입력해주세요.</p>
+        <p className="w-full text-red-600 text-xs pt-0.5 pl-2">할 일을 입력해주세요.</p>
       )}
     </li>
   )
