@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { deleteTodo, updateTodo } from '../actions'
+import Link from 'next/link'
 
 type Todo = {
   id: number
@@ -41,12 +42,12 @@ export default function TodoList({ todos }: { todos: Todo[] }) {
           >
             {todo.is_completed ? '취소' : '완료'}
           </button>
-          <a
+          <Link
             href={`/todos/${todo.id}`}
             className="px-4 py-2 bg-gray-100 text-gray-600 font-semibold text-sm rounded-lg hover:opacity-85 cursor-pointer"
           >
             수정
-          </a>
+          </Link>
           <button
             onClick={() => handleDelete(todo.id)}
             className="px-4 py-2 bg-red-50 text-red-600 font-semibold text-sm rounded-lg hover:opacity-85 cursor-pointer"
