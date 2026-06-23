@@ -1,0 +1,17 @@
+# virtual env
+.venv/
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+
+# database
+*.db
+
+# env
+.env.local
+.env*.local
+
+# misc
+.DS_Store

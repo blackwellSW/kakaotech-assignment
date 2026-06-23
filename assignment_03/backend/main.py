@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine, Column, Integer, String, Boolean
@@ -7,7 +8,7 @@ from pydantic import BaseModel
 from typing import Optional
 
 # DB 설정
-DATABASE_URL = "sqlite:///./todos.db"
+DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./todos.db")
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
