@@ -1,7 +1,10 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api'
 
-export async function getTodos() {
-  const res = await fetch(`${API_URL}/todos`, { cache: 'no-store' })
+export async function getTodos(params?: { filter?: string }) {
+  const qs = new URLSearchParams()
+  if (params?.filter) qs.set('filter', params.filter)
+  const query = qs.toString()
+  const res = await fetch(`${API_URL}/todos${query ? `?${query}` : ''}`, { cache: 'no-store' })
   return res.json()
 }
 
