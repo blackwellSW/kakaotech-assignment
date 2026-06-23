@@ -1,17 +1,38 @@
 'use client'
 
-import { useState } from 'react'
+import { use, useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import { updateTodo } from '../../actions'
 
-export default function EditTodoPage({ params }: { params: { todoId: string } }) {
+type Todo = {
+  id: number
+  text: string
+  is_completed: boolean
+  date: string
+}
+
+export default function EditTodoPage({ params }: { params: Promise<{ todoId: string }> }) {
+  const { todoId } = use(params)
   const [text, setText] = useState('')
   const [date, setDate] = useState('')
   const router = useRouter()
 
-  function handleSubmit(e: React.FormEvent) {
+  useEffect(() => {
+    fetch('/api/todos')
+      .then((r) => r.json())
+      .then((todos: Todo[]) => {
+        const todo = todos.find((t) => t.id === Number(todoId))
+        if (todo) {
+          setText(todo.text)
+          setDate(todo.date)
+        }
+      })
+  }, [todoId])
+
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!text.trim() || !date) return
-    // Step 5에서 API 연결 예정
+    await updateTodo(Number(todoId), { text, date })
     router.push('/todos')
   }
 

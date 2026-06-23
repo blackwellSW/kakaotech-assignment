@@ -2,16 +2,17 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { createTodo } from '../../actions'
 
 export default function NewTodoPage() {
   const [text, setText] = useState('')
   const [date, setDate] = useState('')
   const router = useRouter()
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!text.trim() || !date) return
-    // Step 5에서 API 연결 예정
+    await createTodo(text, date)
     router.push('/todos')
   }
 
