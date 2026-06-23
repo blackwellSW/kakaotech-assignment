@@ -65,11 +65,14 @@ def get_db():
 # 엔드포인트
 @app.get("/todos", response_model=list[TodoResponse])
 def get_todos(
+    date: Optional[str] = None,
     filter: Optional[str] = None,
     search: Optional[str] = None,
     db: Session = Depends(get_db),
 ):
     query = db.query(Todo)
+    if date:
+        query = query.filter(Todo.date == date)
     if filter == "active":
         query = query.filter(Todo.is_completed == False)
     elif filter == "completed":
@@ -77,6 +80,14 @@ def get_todos(
     if search:
         query = query.filter(Todo.text.contains(search))
     return query.all()
+
+@app.get("/todos/counts")
+def get_todo_counts(start: str, end: str, db: Session = Depends(get_db)):
+    todos = db.query(Todo).filter(Todo.date >= start, Todo.date <= end).all()
+    counts: dict[str, int] = {}
+    for todo in todos:
+        counts[todo.date] = counts.get(todo.date, 0) + 1
+    return counts
 
 @app.post("/todos", response_model=TodoResponse)
 def create_todo(todo: TodoCreate, db: Session = Depends(get_db)):
