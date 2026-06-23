@@ -64,12 +64,18 @@ def get_db():
 
 # 엔드포인트
 @app.get("/todos", response_model=list[TodoResponse])
-def get_todos(filter: Optional[str] = None, db: Session = Depends(get_db)):
+def get_todos(
+    filter: Optional[str] = None,
+    search: Optional[str] = None,
+    db: Session = Depends(get_db),
+):
     query = db.query(Todo)
     if filter == "active":
         query = query.filter(Todo.is_completed == False)
     elif filter == "completed":
         query = query.filter(Todo.is_completed == True)
+    if search:
+        query = query.filter(Todo.text.contains(search))
     return query.all()
 
 @app.post("/todos", response_model=TodoResponse)
